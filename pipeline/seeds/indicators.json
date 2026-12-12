@@ -1,0 +1,175 @@
+{
+  "comment": "Snapshot of headline indicators as published by 4 Dec 2026 (values per build brief). The pipeline overwrites live-fetchable series (NOAA Keeling, GISTEMP stripes) at build time and stamps accessed dates; values here are the last-good fallback, never silently edited by the app.",
+  "asOf": "2026-12-04",
+  "carbonBudgets": {
+    "IGCC": {
+      "label": "IGCC 2025 (Forster et al.)",
+      "asOf": "2026-01-01",
+      "byLikelihoodGt": { "50": 130, "67": 80, "83": 30 },
+      "note": "50% and ~83% are the published figures; 67% is interpolated between them (see METHODS.md). CO2 only, not CO2-equivalent."
+    },
+    "GCB": {
+      "label": "Global Carbon Budget 2026",
+      "asOf": "2026-01-01",
+      "byLikelihoodGt": { "50": 150, "67": 100, "83": 50 },
+      "note": "50% is the published GCB 2026 figure; 67%/83% apply the same likelihood deltas as the IGCC range (see METHODS.md). CO2 only."
+    }
+  },
+  "emissionsGtCo2PerYear": {
+    "fossilAndCement": 38.2,
+    "landUse": 5.1,
+    "total": 43.3,
+    "year": 2026,
+    "status": "projected",
+    "note": "GCB 2026 projection: fossil+cement down ~0.4% in 2026. Current-year values are projections until finalised (rule 7)."
+  },
+  "temperatures": {
+    "monthly": {
+      "label": "October 2026",
+      "vs1850_1900": 1.75,
+      "vs1991_2020": 0.9,
+      "baseline": "1850–1900 pre-industrial (and 1991–2020)"
+    },
+    "last12Months": {
+      "label": "Last 12 months (Nov 2025–Oct 2026)",
+      "vs1850_1900": 1.51,
+      "baseline": "1850–1900 pre-industrial"
+    },
+    "humanInduced": {
+      "label": "Human-induced warming (long-term trend)",
+      "value": 1.46,
+      "baseline": "1850–1900 pre-industrial",
+      "note": "IGCC 2025 indicator; on current trends human-induced warming reaches 1.5 °C around 2030. This ~20-year-average measure is the Paris-relevant needle (rule 2)."
+    },
+    "dailyPreliminary": {
+      "label": "Daily anomaly, 28 Nov 2026 (single day)",
+      "value": 2.3,
+      "baseline": "1850–1900 pre-industrial",
+      "status": "preliminary",
+      "note": "Preliminary, single-day value in an El Niño year. A day above 1.5 °C is not 'passing 1.5' (rule 2); shown dotted/ghosted."
+    }
+  },
+  "co2LatestPpm": { "value": 432.3, "label": "May 2026 peak, Mauna Loa (NOAA)", "status": "final" },
+  "co2Forecast2026Ppm": { "value": 429.4, "label": "2026 annual mean forecast (Met Office)", "status": "projected" },
+  "seaLevel": {
+    "mmAbove1993": 98,
+    "label": "May 2026, above 1993",
+    "rateMmPerYear": 4.4,
+    "rise2025Mm": 0.8,
+    "note": "Long-term rate more than doubled since 1993; 2025 rose only 0.8 mm because of La Niña."
+  },
+  "warmingOutlook2100": {
+    "currentPoliciesC": 2.7,
+    "previousC": 2.6,
+    "label": "Climate Action Tracker, Nov 2026 (up from 2.6 °C)"
+  },
+  "sources": {
+    "carbonBudgetIGCC": {
+      "dataset": "Indicators of Global Climate Change 2025",
+      "version": "IGCC 2025 explorer, accessed 2026-12-04",
+      "doi": "10.5194/essd-18-3889-2026",
+      "url": "https://indicators.climate.copernicus.eu/",
+      "licence": "CC-BY 4.0 (Zenodo)",
+      "dateAccessed": "2026-12-04"
+    },
+    "carbonBudgetGCB": {
+      "dataset": "Global Carbon Budget 2026",
+      "version": "ESSD preprint essd-2026-895",
+      "url": "https://essd.copernicus.org/preprints/essd-2026-895",
+      "licence": "CC-BY 4.0",
+      "dateAccessed": "2026-12-04"
+    },
+    "emissions": {
+      "dataset": "Global Carbon Project, Global Carbon Budget 2026",
+      "version": "2026 release (fossil CO2 projected, land-use modelled)",
+      "url": "https://essd.copernicus.org/preprints/essd-2026-895",
+      "licence": "CC-BY 4.0",
+      "dateAccessed": "2026-12-04"
+    },
+    "temperatureMonthly": {
+      "dataset": "Copernicus C3S / ERA5 monthly bulletin, Oct 2026",
+      "version": "Oct 2026 bulletin",
+      "url": "https://climate.copernicus.eu/copernicus-warmest-october-record-2026-virtually-certain-exceed-15degc",
+      "licence": "Copernicus licence (free use with attribution)",
+      "dateAccessed": "2026-12-04"
+    },
+    "temperatureDaily": {
+      "dataset": "Copernicus Climate Pulse (daily, preliminary)",
+      "version": "Nov 2026 daily anomalies, ~2-day lag, preliminary",
+      "url": "https://climate.copernicus.eu/surface-air-temperature-october-2026",
+      "licence": "Copernicus licence (free use with attribution)",
+      "dateAccessed": "2026-12-04"
+    },
+    "co2Concentration": {
+      "dataset": "NOAA GML Mauna Loa monthly means",
+      "version": "co2_mm_mlo (live fetch at build)",
+      "url": "https://gml.noaa.gov/ccgg/trends/",
+      "licence": "US public domain",
+      "dateAccessed": "2026-12-04"
+    },
+    "seaLevel": {
+      "dataset": "NASA/JPL global mean sea level",
+      "version": "Sea level vital sign, May 2026",
+      "url": "https://science.nasa.gov/earth/climate-change/sea-level/",
+      "licence": "US public domain",
+      "dateAccessed": "2026-12-04"
+    },
+    "warmingOutlook": {
+      "dataset": "Climate Action Tracker global update",
+      "version": "Nov 2026",
+      "url": "https://climateactiontracker.org/publications/warming-projections-global-update-2026/",
+      "licence": "CC-BY 4.0",
+      "dateAccessed": "2026-12-04"
+    },
+    "cri": {
+      "dataset": "Germanwatch Climate Risk Index 2027 (1996–2025; 2025 alone)",
+      "version": "CRI 2027, released 17 Nov 2026 at COP31; based on EM-DAT",
+      "url": "https://www.germanwatch.org/en/cri",
+      "licence": "Germanwatch (free with attribution)",
+      "dateAccessed": "2026-12-04"
+    },
+    "ndgain": {
+      "dataset": "ND-GAIN Country Index",
+      "version": "2026 download (data to 2024)",
+      "url": "https://gain.nd.edu/our-work/country-index/download-data/",
+      "licence": "University of Notre Dame (free with attribution)",
+      "dateAccessed": "2026-12-04"
+    },
+    "inform": {
+      "dataset": "INFORM Risk Index (EU JRC)",
+      "version": "2026 release; live file attempted at build, snapshot fallback",
+      "url": "https://drmkc.jrc.ec.europa.eu/inform-index/INFORM-Risk/Results-and-data",
+      "licence": "EU JRC (free with attribution)",
+      "dateAccessed": "2026-12-04"
+    },
+    "emissionsPerCapita": {
+      "dataset": "World Bank WDI: CO2 emissions excl. LULUCF per capita (EN.GHG.CO2.PC.CE.AR5)",
+      "version": "WDI live API at build (latest year per country)",
+      "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5",
+      "licence": "CC-BY 4.0 (World Bank)",
+      "dateAccessed": "2026-12-04"
+    },
+    "dangerousHeat": {
+      "dataset": "Lenton et al. 2023 human climate niche (pattern model)",
+      "version": "Nature Sustainability 2023; country pattern calibrated to published global shares (see METHODS.md)",
+      "doi": "10.1038/s41893-023-01132-6",
+      "url": "https://www.nature.com/articles/s41893-023-01132-6",
+      "licence": "CC-BY 4.0 (article); pattern model code MIT",
+      "dateAccessed": "2026-12-04"
+    },
+    "projections": {
+      "dataset": "ClimateHour pattern model v1 (rainfall & sea level by warming level)",
+      "version": "Calibrated to IPCC AR6 assessed patterns; CMIP6/CCKP grid join is roadmap step 4 (see METHODS.md)",
+      "url": "https://climateknowledgeportal.worldbank.org/download-data",
+      "licence": "Model code MIT; underlying CC-BY sources as cited",
+      "dateAccessed": "2026-12-04"
+    },
+    "landGrid": {
+      "dataset": "Natural Earth country polygons via world.geo.json (110m)",
+      "version": "Pipeline-generated equal-area Fibonacci-sphere land dots",
+      "url": "https://github.com/johan/world.geo.json",
+      "licence": "MIT (dataset); Natural Earth public domain",
+      "dateAccessed": "2026-12-04"
+    }
+  }
+}

@@ -1,0 +1,722 @@
+{
+ "comment": "Snapshot of headline indicators as published by 4 Dec 2026 (values per build brief). The pipeline overwrites live-fetchable series (NOAA Keeling, GISTEMP stripes) at build time and stamps accessed dates; values here are the last-good fallback, never silently edited by the app.",
+ "asOf": "2026-12-04",
+ "carbonBudgets": {
+  "IGCC": {
+   "label": "IGCC 2025 (Forster et al.)",
+   "asOf": "2026-01-01",
+   "byLikelihoodGt": {
+    "50": 130,
+    "67": 80,
+    "83": 30
+   },
+   "note": "50% and ~83% are the published figures; 67% is interpolated between them (see METHODS.md). CO2 only, not CO2-equivalent."
+  },
+  "GCB": {
+   "label": "Global Carbon Budget 2026",
+   "asOf": "2026-01-01",
+   "byLikelihoodGt": {
+    "50": 150,
+    "67": 100,
+    "83": 50
+   },
+   "note": "50% is the published GCB 2026 figure; 67%/83% apply the same likelihood deltas as the IGCC range (see METHODS.md). CO2 only."
+  }
+ },
+ "emissionsGtCo2PerYear": {
+  "fossilAndCement": 38.2,
+  "landUse": 5.1,
+  "total": 43.3,
+  "year": 2026,
+  "status": "projected",
+  "note": "GCB 2026 projection: fossil+cement down ~0.4% in 2026. Current-year values are projections until finalised (rule 7)."
+ },
+ "temperatures": {
+  "monthly": {
+   "label": "October 2026",
+   "vs1850_1900": 1.75,
+   "vs1991_2020": 0.9,
+   "baseline": "1850\u20131900 pre-industrial (and 1991\u20132020)"
+  },
+  "last12Months": {
+   "label": "Last 12 months (Nov 2025\u2013Oct 2026)",
+   "vs1850_1900": 1.51,
+   "baseline": "1850\u20131900 pre-industrial"
+  },
+  "humanInduced": {
+   "label": "Human-induced warming (long-term trend)",
+   "value": 1.46,
+   "baseline": "1850\u20131900 pre-industrial",
+   "note": "IGCC 2025 indicator; on current trends human-induced warming reaches 1.5 \u00b0C around 2030. This ~20-year-average measure is the Paris-relevant needle (rule 2)."
+  },
+  "dailyPreliminary": {
+   "label": "Daily anomaly, 28 Nov 2026 (single day)",
+   "value": 2.3,
+   "baseline": "1850\u20131900 pre-industrial",
+   "status": "preliminary",
+   "note": "Preliminary, single-day value in an El Ni\u00f1o year. A day above 1.5 \u00b0C is not 'passing 1.5' (rule 2); shown dotted/ghosted."
+  }
+ },
+ "co2LatestPpm": {
+  "value": 430.0,
+  "label": "2026-10 monthly mean, Mauna Loa (NOAA GML)",
+  "status": "final"
+ },
+ "co2Forecast2026Ppm": {
+  "value": 429.4,
+  "label": "2026 annual mean forecast (Met Office)",
+  "status": "projected"
+ },
+ "seaLevel": {
+  "mmAbove1993": 98,
+  "label": "May 2026, above 1993",
+  "rateMmPerYear": 4.4,
+  "rise2025Mm": 0.8,
+  "note": "Long-term rate more than doubled since 1993; 2025 rose only 0.8 mm because of La Ni\u00f1a."
+ },
+ "warmingOutlook2100": {
+  "currentPoliciesC": 2.7,
+  "previousC": 2.6,
+  "label": "Climate Action Tracker, Nov 2026 (up from 2.6 \u00b0C)"
+ },
+ "sources": {
+  "carbonBudgetIGCC": {
+   "dataset": "Indicators of Global Climate Change 2025",
+   "version": "IGCC 2025 explorer, accessed 2026-12-04",
+   "doi": "10.5194/essd-18-3889-2026",
+   "url": "https://indicators.climate.copernicus.eu/",
+   "licence": "CC-BY 4.0 (Zenodo)",
+   "dateAccessed": "2026-12-04"
+  },
+  "carbonBudgetGCB": {
+   "dataset": "Global Carbon Budget 2026",
+   "version": "ESSD preprint essd-2026-895",
+   "url": "https://essd.copernicus.org/preprints/essd-2026-895",
+   "licence": "CC-BY 4.0",
+   "dateAccessed": "2026-12-04"
+  },
+  "emissions": {
+   "dataset": "Global Carbon Project, Global Carbon Budget 2026",
+   "version": "2026 release (fossil CO2 projected, land-use modelled)",
+   "url": "https://essd.copernicus.org/preprints/essd-2026-895",
+   "licence": "CC-BY 4.0",
+   "dateAccessed": "2026-12-04"
+  },
+  "temperatureMonthly": {
+   "dataset": "Copernicus C3S / ERA5 monthly bulletin, Oct 2026",
+   "version": "Oct 2026 bulletin",
+   "url": "https://climate.copernicus.eu/copernicus-warmest-october-record-2026-virtually-certain-exceed-15degc",
+   "licence": "Copernicus licence (free use with attribution)",
+   "dateAccessed": "2026-12-04"
+  },
+  "temperatureDaily": {
+   "dataset": "Copernicus Climate Pulse (daily, preliminary)",
+   "version": "Nov 2026 daily anomalies, ~2-day lag, preliminary",
+   "url": "https://climate.copernicus.eu/surface-air-temperature-october-2026",
+   "licence": "Copernicus licence (free use with attribution)",
+   "dateAccessed": "2026-12-04"
+  },
+  "co2Concentration": {
+   "dataset": "NOAA GML Mauna Loa monthly means",
+   "version": "co2_mm_mlo (live fetch at build)",
+   "url": "https://gml.noaa.gov/ccgg/trends/",
+   "licence": "US public domain",
+   "dateAccessed": "2026-12-04"
+  },
+  "seaLevel": {
+   "dataset": "NASA/JPL global mean sea level",
+   "version": "Sea level vital sign, May 2026",
+   "url": "https://science.nasa.gov/earth/climate-change/sea-level/",
+   "licence": "US public domain",
+   "dateAccessed": "2026-12-04"
+  },
+  "warmingOutlook": {
+   "dataset": "Climate Action Tracker global update",
+   "version": "Nov 2026",
+   "url": "https://climateactiontracker.org/publications/warming-projections-global-update-2026/",
+   "licence": "CC-BY 4.0",
+   "dateAccessed": "2026-12-04"
+  },
+  "cri": {
+   "dataset": "Germanwatch Climate Risk Index 2027 (1996\u20132025; 2025 alone)",
+   "version": "CRI 2027, released 17 Nov 2026 at COP31; based on EM-DAT",
+   "url": "https://www.germanwatch.org/en/cri",
+   "licence": "Germanwatch (free with attribution)",
+   "dateAccessed": "2026-12-04"
+  },
+  "ndgain": {
+   "dataset": "ND-GAIN Country Index",
+   "version": "2026 download (data to 2024)",
+   "url": "https://gain.nd.edu/our-work/country-index/download-data/",
+   "licence": "University of Notre Dame (free with attribution)",
+   "dateAccessed": "2026-12-04"
+  },
+  "inform": {
+   "dataset": "INFORM Risk Index (EU JRC)",
+   "version": "2026 release; live file attempted at build, snapshot fallback",
+   "url": "https://drmkc.jrc.ec.europa.eu/inform-index/INFORM-Risk/Results-and-data",
+   "licence": "EU JRC (free with attribution)",
+   "dateAccessed": "2026-12-04"
+  },
+  "emissionsPerCapita": {
+   "dataset": "World Bank WDI: CO2 emissions excl. LULUCF per capita (EN.GHG.CO2.PC.CE.AR5)",
+   "version": "WDI live API at build (latest year per country)",
+   "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5",
+   "licence": "CC-BY 4.0 (World Bank)",
+   "dateAccessed": "2026-12-04"
+  },
+  "dangerousHeat": {
+   "dataset": "Lenton et al. 2023 human climate niche (pattern model)",
+   "version": "Nature Sustainability 2023; country pattern calibrated to published global shares (see METHODS.md)",
+   "doi": "10.1038/s41893-023-01132-6",
+   "url": "https://www.nature.com/articles/s41893-023-01132-6",
+   "licence": "CC-BY 4.0 (article); pattern model code MIT",
+   "dateAccessed": "2026-12-04"
+  },
+  "projections": {
+   "dataset": "ClimateHour pattern model v1 (rainfall & sea level by warming level)",
+   "version": "Calibrated to IPCC AR6 assessed patterns; CMIP6/CCKP grid join is roadmap step 4 (see METHODS.md)",
+   "url": "https://climateknowledgeportal.worldbank.org/download-data",
+   "licence": "Model code MIT; underlying CC-BY sources as cited",
+   "dateAccessed": "2026-12-04"
+  },
+  "landGrid": {
+   "dataset": "Natural Earth country polygons via world.geo.json (110m)",
+   "version": "Pipeline-generated equal-area Fibonacci-sphere land dots",
+   "url": "https://github.com/johan/world.geo.json",
+   "licence": "MIT (dataset); Natural Earth public domain",
+   "dateAccessed": "2026-12-04"
+  }
+ },
+ "co2MonthlySeries": [
+  {
+   "year": 1958,
+   "month": null,
+   "ppm": 315.3
+  },
+  {
+   "year": 1959,
+   "month": null,
+   "ppm": 315.97
+  },
+  {
+   "year": 1960,
+   "month": null,
+   "ppm": 316.91
+  },
+  {
+   "year": 1961,
+   "month": null,
+   "ppm": 317.64
+  },
+  {
+   "year": 1962,
+   "month": null,
+   "ppm": 318.45
+  },
+  {
+   "year": 1963,
+   "month": null,
+   "ppm": 318.99
+  },
+  {
+   "year": 1964,
+   "month": null,
+   "ppm": 319.61
+  },
+  {
+   "year": 1965,
+   "month": null,
+   "ppm": 320.03
+  },
+  {
+   "year": 1966,
+   "month": null,
+   "ppm": 321.36
+  },
+  {
+   "year": 1967,
+   "month": null,
+   "ppm": 322.17
+  },
+  {
+   "year": 1968,
+   "month": null,
+   "ppm": 323.05
+  },
+  {
+   "year": 1969,
+   "month": null,
+   "ppm": 324.62
+  },
+  {
+   "year": 1970,
+   "month": null,
+   "ppm": 325.68
+  },
+  {
+   "year": 1971,
+   "month": null,
+   "ppm": 326.31
+  },
+  {
+   "year": 1972,
+   "month": null,
+   "ppm": 327.45
+  },
+  {
+   "year": 1973,
+   "month": null,
+   "ppm": 329.68
+  },
+  {
+   "year": 1974,
+   "month": null,
+   "ppm": 330.21
+  },
+  {
+   "year": 1975,
+   "month": null,
+   "ppm": 331.13
+  },
+  {
+   "year": 1976,
+   "month": null,
+   "ppm": 332.03
+  },
+  {
+   "year": 1977,
+   "month": null,
+   "ppm": 333.84
+  },
+  {
+   "year": 1978,
+   "month": null,
+   "ppm": 335.41
+  },
+  {
+   "year": 1979,
+   "month": null,
+   "ppm": 336.84
+  },
+  {
+   "year": 1980,
+   "month": null,
+   "ppm": 338.76
+  },
+  {
+   "year": 1981,
+   "month": null,
+   "ppm": 340.12
+  },
+  {
+   "year": 1982,
+   "month": null,
+   "ppm": 341.48
+  },
+  {
+   "year": 1983,
+   "month": null,
+   "ppm": 343.15
+  },
+  {
+   "year": 1984,
+   "month": null,
+   "ppm": 344.87
+  },
+  {
+   "year": 1985,
+   "month": null,
+   "ppm": 346.35
+  },
+  {
+   "year": 1986,
+   "month": null,
+   "ppm": 347.61
+  },
+  {
+   "year": 1987,
+   "month": null,
+   "ppm": 349.31
+  },
+  {
+   "year": 1988,
+   "month": null,
+   "ppm": 351.69
+  },
+  {
+   "year": 1989,
+   "month": null,
+   "ppm": 353.2
+  },
+  {
+   "year": 1990,
+   "month": null,
+   "ppm": 354.45
+  },
+  {
+   "year": 1991,
+   "month": null,
+   "ppm": 355.7
+  },
+  {
+   "year": 1992,
+   "month": null,
+   "ppm": 356.55
+  },
+  {
+   "year": 1993,
+   "month": null,
+   "ppm": 357.21
+  },
+  {
+   "year": 1994,
+   "month": null,
+   "ppm": 358.96
+  },
+  {
+   "year": 1995,
+   "month": null,
+   "ppm": 360.97
+  },
+  {
+   "year": 1996,
+   "month": null,
+   "ppm": 362.74
+  },
+  {
+   "year": 1997,
+   "month": null,
+   "ppm": 363.88
+  },
+  {
+   "year": 1998,
+   "month": null,
+   "ppm": 366.84
+  },
+  {
+   "year": 1999,
+   "month": null,
+   "ppm": 368.54
+  },
+  {
+   "year": 2000,
+   "month": null,
+   "ppm": 369.71
+  },
+  {
+   "year": 2001,
+   "month": null,
+   "ppm": 371.32
+  },
+  {
+   "year": 2002,
+   "month": null,
+   "ppm": 373.45
+  },
+  {
+   "year": 2003,
+   "month": null,
+   "ppm": 375.98
+  },
+  {
+   "year": 2004,
+   "month": null,
+   "ppm": 377.7
+  },
+  {
+   "year": 2005,
+   "month": null,
+   "ppm": 379.98
+  },
+  {
+   "year": 2006,
+   "month": null,
+   "ppm": 382.09
+  },
+  {
+   "year": 2007,
+   "month": null,
+   "ppm": 384.02
+  },
+  {
+   "year": 2008,
+   "month": null,
+   "ppm": 385.83
+  },
+  {
+   "year": 2009,
+   "month": null,
+   "ppm": 387.64
+  },
+  {
+   "year": 2010,
+   "month": null,
+   "ppm": 390.1
+  },
+  {
+   "year": 2011,
+   "month": null,
+   "ppm": 391.85
+  },
+  {
+   "year": 2012,
+   "month": null,
+   "ppm": 394.06
+  },
+  {
+   "year": 2013,
+   "month": null,
+   "ppm": 396.74
+  },
+  {
+   "year": 2014,
+   "month": null,
+   "ppm": 398.81
+  },
+  {
+   "year": 2015,
+   "month": null,
+   "ppm": 401.01
+  },
+  {
+   "year": 2016,
+   "month": null,
+   "ppm": 404.41
+  },
+  {
+   "year": 2017,
+   "month": null,
+   "ppm": 406.76
+  },
+  {
+   "year": 2018,
+   "month": null,
+   "ppm": 408.72
+  },
+  {
+   "year": 2019,
+   "month": null,
+   "ppm": 411.65
+  },
+  {
+   "year": 2020,
+   "month": null,
+   "ppm": 414.21
+  },
+  {
+   "year": 2021,
+   "month": null,
+   "ppm": 416.41
+  },
+  {
+   "year": 2022,
+   "month": null,
+   "ppm": 418.53
+  },
+  {
+   "year": 2023,
+   "month": null,
+   "ppm": 421.08
+  },
+  {
+   "year": 2024,
+   "month": null,
+   "ppm": 424.61
+  },
+  {
+   "year": 2025,
+   "month": null,
+   "ppm": 427.35
+  },
+  {
+   "year": 2026,
+   "month": null,
+   "ppm": 428.97
+  }
+ ],
+ "warmingStripes": {
+  "series": [
+   {
+    "year": 1850,
+    "anomC": -0.31
+   },
+   {
+    "year": 1855,
+    "anomC": -0.28
+   },
+   {
+    "year": 1860,
+    "anomC": -0.22
+   },
+   {
+    "year": 1865,
+    "anomC": -0.25
+   },
+   {
+    "year": 1870,
+    "anomC": -0.24
+   },
+   {
+    "year": 1875,
+    "anomC": -0.2
+   },
+   {
+    "year": 1880,
+    "anomC": -0.18
+   },
+   {
+    "year": 1885,
+    "anomC": -0.32
+   },
+   {
+    "year": 1890,
+    "anomC": -0.3
+   },
+   {
+    "year": 1895,
+    "anomC": -0.22
+   },
+   {
+    "year": 1900,
+    "anomC": -0.17
+   },
+   {
+    "year": 1905,
+    "anomC": -0.25
+   },
+   {
+    "year": 1910,
+    "anomC": -0.38
+   },
+   {
+    "year": 1915,
+    "anomC": -0.26
+   },
+   {
+    "year": 1920,
+    "anomC": -0.24
+   },
+   {
+    "year": 1925,
+    "anomC": -0.18
+   },
+   {
+    "year": 1930,
+    "anomC": -0.13
+   },
+   {
+    "year": 1935,
+    "anomC": -0.11
+   },
+   {
+    "year": 1940,
+    "anomC": 0.13
+   },
+   {
+    "year": 1945,
+    "anomC": 0.06
+   },
+   {
+    "year": 1950,
+    "anomC": -0.18
+   },
+   {
+    "year": 1955,
+    "anomC": -0.17
+   },
+   {
+    "year": 1960,
+    "anomC": -0.03
+   },
+   {
+    "year": 1965,
+    "anomC": 0.03
+   },
+   {
+    "year": 1970,
+    "anomC": 0.28
+   },
+   {
+    "year": 1975,
+    "anomC": 0.16
+   },
+   {
+    "year": 1980,
+    "anomC": 0.42
+   },
+   {
+    "year": 1985,
+    "anomC": 0.34
+   },
+   {
+    "year": 1990,
+    "anomC": 0.44
+   },
+   {
+    "year": 1995,
+    "anomC": 0.45
+   },
+   {
+    "year": 2000,
+    "anomC": 0.39
+   },
+   {
+    "year": 2005,
+    "anomC": 0.68
+   },
+   {
+    "year": 2010,
+    "anomC": 0.72
+   },
+   {
+    "year": 2015,
+    "anomC": 1.02
+   },
+   {
+    "year": 2016,
+    "anomC": 1.25
+   },
+   {
+    "year": 2017,
+    "anomC": 1.11
+   },
+   {
+    "year": 2018,
+    "anomC": 1.0
+   },
+   {
+    "year": 2019,
+    "anomC": 1.15
+   },
+   {
+    "year": 2020,
+    "anomC": 1.28
+   },
+   {
+    "year": 2021,
+    "anomC": 1.2
+   },
+   {
+    "year": 2022,
+    "anomC": 1.24
+   },
+   {
+    "year": 2023,
+    "anomC": 1.46
+   },
+   {
+    "year": 2024,
+    "anomC": 1.6
+   },
+   {
+    "year": 2025,
+    "anomC": 1.51
+   }
+  ],
+  "baseline": "1850\u20131900 pre-industrial (seed snapshot)",
+  "status": "snapshot"
+ },
+ "worldEmissionsPerCapita": 4.694,
+ "pipelineAccessedAt": "2026-12-11"
+}

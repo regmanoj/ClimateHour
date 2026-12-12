@@ -1,0 +1,89 @@
+{
+ "generatedAt": "2026-12-11",
+ "pipeline": "pipeline/build_data.py",
+ "datasets": [
+  {
+   "id": "co2",
+   "dataset": "NOAA GML co2_mm_mlo",
+   "status": "live",
+   "accessedAt": "2026-12-11"
+  },
+  {
+   "id": "stripes",
+   "dataset": "GISTEMP annual anomalies",
+   "status": "snapshot",
+   "accessedAt": "2026-12-11"
+  },
+  {
+   "id": "ndgain",
+   "dataset": "ND-GAIN Country Index 2026",
+   "status": "live",
+   "accessedAt": "2026-12-11"
+  },
+  {
+   "id": "cri",
+   "dataset": "Germanwatch CRI 2027 annex ranks",
+   "status": "live",
+   "accessedAt": "2026-12-11",
+   "url": "https://www.germanwatch.org/sites/default/files/2026-11/CRI-2027-Full%20Report-English%20%286MB%29.pdf"
+  },
+  {
+   "id": "emissions_pc",
+   "dataset": "World Bank WDI EN.GHG.CO2.PC.CE.AR5",
+   "status": "live",
+   "accessedAt": "2026-12-11"
+  },
+  {
+   "id": "inform",
+   "dataset": "INFORM Risk Index",
+   "status": "snapshot",
+   "accessedAt": "2026-12-11"
+  },
+  {
+   "id": "indicators",
+   "dataset": "Headline indicators seed (brief values, 2026-12-04)",
+   "status": "snapshot",
+   "accessedAt": "2026-12-11"
+  },
+  {
+   "id": "landgrid",
+   "dataset": "world.geo.json polygons -> Fibonacci-sphere dots",
+   "status": "live",
+   "accessedAt": "2026-12-11"
+  }
+ ],
+ "files": {
+  "indicators.json": {
+   "sha256": "a23c30a5577366a2aaa62d174d963e117e26c0c5f3691f7e6aafd715278a246d",
+   "bytes": 13915
+  },
+  "countries.json": {
+   "sha256": "4cd83556134b0133a919be423ff4f3769d5e8e3080ed6b5662c6b2a81aab0be7",
+   "bytes": 116782
+  },
+  "dots.json": {
+   "sha256": "56df1bc5f6b194f2686661b5eda240fecb5dae5a87b8d09a8e7612385a5c02db",
+   "bytes": 310189
+  }
+ },
+ "validation": {
+  "passed": true,
+  "retractionChecks": [
+   {
+    "source": "carbonBudgetIGCC",
+    "doi": "10.5194/essd-18-3889-2026",
+    "checked": true
+   },
+   {
+    "source": "dangerousHeat",
+    "doi": "10.1038/s41893-023-01132-6",
+    "checked": true
+   }
+  ]
+ },
+ "unmatchedCountries": [],
+ "notes": [
+  "INFORM live file is bot-walled at build time; snapshot fallback is flagged in UI source chips.",
+  "Dangerous-heat / rainfall / sea-level layers are pattern model v1 calibrated to published anchors (METHODS.md)."
+ ]
+}

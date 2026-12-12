@@ -1,0 +1,21 @@
+{
+  "comment": "Fallback warming-stripes series (annual anomaly vs 1850-1900, °C), approximate published values used only if the live GISTEMP fetch fails. Pipeline marks status=snapshot in that case.",
+  "baseline": "1850–1900 pre-industrial (seed snapshot)",
+  "series": [
+    {"year": 1850, "anomC": -0.31}, {"year": 1855, "anomC": -0.28}, {"year": 1860, "anomC": -0.22},
+    {"year": 1865, "anomC": -0.25}, {"year": 1870, "anomC": -0.24}, {"year": 1875, "anomC": -0.2},
+    {"year": 1880, "anomC": -0.18}, {"year": 1885, "anomC": -0.32}, {"year": 1890, "anomC": -0.3},
+    {"year": 1895, "anomC": -0.22}, {"year": 1900, "anomC": -0.17}, {"year": 1905, "anomC": -0.25},
+    {"year": 1910, "anomC": -0.38}, {"year": 1915, "anomC": -0.26}, {"year": 1920, "anomC": -0.24},
+    {"year": 1925, "anomC": -0.18}, {"year": 1930, "anomC": -0.13}, {"year": 1935, "anomC": -0.11},
+    {"year": 1940, "anomC": 0.13}, {"year": 1945, "anomC": 0.06}, {"year": 1950, "anomC": -0.18},
+    {"year": 1955, "anomC": -0.17}, {"year": 1960, "anomC": -0.03}, {"year": 1965, "anomC": 0.03},
+    {"year": 1970, "anomC": 0.28}, {"year": 1975, "anomC": 0.16}, {"year": 1980, "anomC": 0.42},
+    {"year": 1985, "anomC": 0.34}, {"year": 1990, "anomC": 0.44}, {"year": 1995, "anomC": 0.45},
+    {"year": 2000, "anomC": 0.39}, {"year": 2005, "anomC": 0.68}, {"year": 2010, "anomC": 0.72},
+    {"year": 2015, "anomC": 1.02}, {"year": 2016, "anomC": 1.25}, {"year": 2017, "anomC": 1.11},
+    {"year": 2018, "anomC": 1.0}, {"year": 2019, "anomC": 1.15}, {"year": 2020, "anomC": 1.28},
+    {"year": 2021, "anomC": 1.2}, {"year": 2022, "anomC": 1.24}, {"year": 2023, "anomC": 1.46},
+    {"year": 2024, "anomC": 1.6}, {"year": 2025, "anomC": 1.51}
+  ]
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Climate Hour</title>
+    <meta name="description" content="130 GtCO₂ left. Where it hurts, who emitted least. A dot-matrix Earth in four beats: Time · Where · Who · Justice." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231b0c41'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f98e09'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="stage" class="stage" data-chapter="time">
+      <!-- The Earth is the stage. Everything else is an overlay on it. -->
+      <div class="maps">
+        <div class="map-half" id="mapHalfA">
+          <canvas id="dotCanvas" tabindex="0" role="application"
+            aria-label="Dot-matrix world map. Hover or tap a dot for its country. A sortable table view is available from the table button."></canvas>
+          <span class="map-tag" id="tagA" hidden>HURT</span>
+        </div>
+        <div class="map-half" id="mapHalfB" hidden>
+          <canvas id="justiceCanvas" tabindex="0" aria-label="Emissions per person map, paired with the harm map"></canvas>
+          <span class="map-tag blue" id="tagB" hidden>EMITTED</span>
+        </div>
+      </div>
+      <div id="tip" class="tooltip" hidden></div>
+      <div id="mapLoading" class="map-loading">● ● ●</div>
+
+      <header class="hud-top">
+        <div class="brand"><span class="brand-dot" aria-hidden="true"></span><strong>Climate&nbsp;Hour</strong></div>
+        <nav class="hud-actions" aria-label="Views">
+          <label class="lang-wrap"><span class="sr-only">Language</span>
+            <select id="langSelect" aria-label="Language">
+              <option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option>
+            </select>
+          </label>
+          <button id="chartsBtn" class="hud-btn" title="Keeling curve & warming stripes" aria-label="Charts" aria-expanded="false">∿</button>
+          <button id="nightBtn" class="hud-btn" title="Night shading" aria-label="Night shading" aria-pressed="false">☾</button>
+          <button id="tableBtn" class="hud-btn" title="Table view" aria-label="Table view">▦</button>
+          <button id="teachBtn" class="hud-btn" title="Teach this layer" aria-label="Teach">?</button>
+          <button id="methodsBtn" class="hud-btn" title="Methods & sources" aria-label="Methods and sources">ⓘ</button>
+          <button id="ambientBtn" class="hud-btn accent" title="Ambient — auto-play the story" aria-label="Ambient mode">▶</button>
+        </nav>
+      </header>
+
+      <!-- Chapter rail: the story spine -->
+      <nav id="chapterRail" class="chapter-rail" aria-label="Story chapters"></nav>
+
+      <!-- One dynamic line. Rewritten by live state, never static prose. -->
+      <p id="caption" class="caption" aria-live="polite"></p>
+
+      <!-- Beat 1 · TIME — clock card. Collapses to a pill in later beats. -->
+      <section id="clockCard" class="clock-card" aria-label="Carbon budget clock">
+        <button id="clockMini" class="clock-mini" hidden>
+          <span id="miniGt" class="mono">—</span><span class="mini-unit">GtCO₂ · <span id="miniYears" class="mono">—</span> yrs</span>
+        </button>
+        <div id="clockFull">
+          <div class="clock-num mono"><span id="budgetGt">—</span><span class="unit"> GtCO₂</span></div>
+          <div class="clock-sub"><strong id="yearsLeftVal" class="mono">—</strong> yrs left · <span id="tickRate" class="mono">—</span>/s · gone by <strong id="exhaustion" class="mono">—</strong></div>
+          <div class="budget-bar" role="img" aria-label="Share of budget remaining"><div id="budgetBarFill"></div></div>
+          <div class="clock-controls">
+            <div class="segmented" role="radiogroup" aria-label="Chance of staying under 1.5 degrees" id="likelihoodSeg">
+              <button data-like="50" role="radio" aria-checked="true" class="seg active">50%</button>
+              <button data-like="67" role="radio" aria-checked="false" class="seg">67%</button>
+              <button data-like="83" role="radio" aria-checked="false" class="seg">83%</button>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="Budget source" id="budgetSourceSeg"></div>
+            <span id="clockSource"></span>
+          </div>
+          <div id="meterNeedles" class="meter"></div>
+          <div class="gauge-strip">
+            <span title="Sea level above 1993">≈ <strong id="seaMm" class="mono">—</strong> sea</span>
+            <span title="CO2 concentration">· <strong id="co2Ppm" class="mono">—</strong> ppm</span>
+            <span class="dim" id="budgetAsOf"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Layer lens rail (right edge) -->
+      <div id="layerRail" class="layer-rail" role="tablist" aria-label="Map layer"></div>
+
+      <!-- Legend: gradient only, three numbers -->
+      <div class="legend" id="legendRow">
+        <span id="legendMin" class="mono"></span>
+        <div id="legendBar" class="legend-bar" role="img" aria-label="Colour scale"></div>
+        <span id="legendMax" class="mono"></span>
+        <span class="nodata-key" title="No data"><span class="nodata-sw" aria-hidden="true"></span></span>
+      </div>
+
+      <!-- Beat 3 · WHO — search + country sheet (bottom) -->
+      <label class="search-wrap" id="searchWrap">
+        <span class="sr-only">Search a country</span>
+        <input id="countrySearch" list="countryList" placeholder="⌕ country…" autocomplete="off" />
+        <datalist id="countryList"></datalist>
+      </label>
+
+      <aside id="countrySheet" class="country-sheet" hidden aria-labelledby="sheetName">
+        <div id="sheetBody"></div>
+      </aside>
+
+      <!-- Charts drawer-strip (hidden by default — diagrams, not paragraphs) -->
+      <div id="chartsPanel" class="charts-panel" hidden>
+        <canvas id="keelingCanvas" height="92" aria-label="Keeling curve against the 280 ppm pre-industrial line"></canvas>
+        <canvas id="stripesCanvas" height="40" aria-label="Warming stripes ribbon"></canvas>
+        <div id="chartsNote" class="dim small"></div>
+      </div>
+
+      <!-- The spine: one warming slider drives meter + maps + sheet + caption -->
+      <div class="warming-dock" id="warmingDock">
+        <div class="dock-head">
+          <span class="dock-title">Warming</span>
+          <strong id="levelLabel" class="mono">2.7 °C</strong>
+          <span id="globalNum" class="mono"></span>
+        </div>
+        <input id="levelRange" type="range" min="0" max="4" step="1" value="3"
+          aria-label="Warming level slider (snaps to 1.2 today, 1.5, 2.0, 2.7 current policies, 3.0)" />
+        <div class="snap-row" role="radiogroup" aria-label="Warming level" id="levelSeg"></div>
+      </div>
+
+      <footer class="hud-foot"><span id="footerData"></span></footer>
+    </div>
+
+    <!-- Drawers: honesty & accessibility, one tap away, never on stage -->
+    <div id="tableDrawer" class="drawer" hidden role="dialog" aria-labelledby="tableTitle">
+      <div class="drawer-head"><h2 id="tableTitle">▦</h2><button class="icon-btn" data-close aria-label="Close">×</button></div>
+      <label>⌕ <input id="tableFilter" type="search" placeholder="country…" /></label>
+      <div class="table-scroll"><table id="dataTable"></table></div>
+    </div>
+
+    <div id="teachDrawer" class="drawer" hidden role="dialog" aria-labelledby="teachTitle">
+      <div class="drawer-head"><h2 id="teachTitle">? <span id="teachLayerName"></span></h2><button class="icon-btn" data-close aria-label="Close">×</button></div>
+      <div id="teachBody"></div>
+    </div>
+
+    <div id="methodsDrawer" class="drawer" hidden role="dialog" aria-labelledby="methodsTitle">
+      <div class="drawer-head"><h2 id="methodsTitle">ⓘ Methods &amp; sources</h2><button class="icon-btn" data-close aria-label="Close">×</button></div>
+      <div id="methodsBody"></div>
+    </div>
+
+    <!-- Ambient: the story auto-plays, clock + Earth only -->
+    <div id="ambient" class="ambient" hidden role="dialog" aria-label="Ambient mode">
+      <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+      <div class="ambient-clock">
+        <div class="ambient-number mono"><span id="ambientGt">—</span><span class="unit"> GtCO₂</span></div>
+        <div class="ambient-sub"><span id="ambientYears" class="mono">—</span> yrs · <span id="ambientCaption"></span></div>
+      </div>
+      <button id="ambientExit" class="hud-btn accent" aria-label="Exit ambient">×</button>
+    </div>
+
+    <div id="srLive" class="sr-only" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
