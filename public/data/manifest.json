@@ -1,60 +1,60 @@
 {
- "generatedAt": "2026-12-11",
+ "generatedAt": "2026-12-14",
  "pipeline": "pipeline/build_data.py",
  "datasets": [
   {
    "id": "co2",
    "dataset": "NOAA GML co2_mm_mlo",
    "status": "live",
-   "accessedAt": "2026-12-11"
+   "accessedAt": "2026-12-14"
   },
   {
    "id": "stripes",
    "dataset": "GISTEMP annual anomalies",
    "status": "snapshot",
-   "accessedAt": "2026-12-11"
+   "accessedAt": "2026-12-14"
   },
   {
    "id": "ndgain",
    "dataset": "ND-GAIN Country Index 2026",
    "status": "live",
-   "accessedAt": "2026-12-11"
+   "accessedAt": "2026-12-14"
   },
   {
    "id": "cri",
    "dataset": "Germanwatch CRI 2027 annex ranks",
    "status": "live",
-   "accessedAt": "2026-12-11",
+   "accessedAt": "2026-12-14",
    "url": "https://www.germanwatch.org/sites/default/files/2026-11/CRI-2027-Full%20Report-English%20%286MB%29.pdf"
   },
   {
    "id": "emissions_pc",
    "dataset": "World Bank WDI EN.GHG.CO2.PC.CE.AR5",
    "status": "live",
-   "accessedAt": "2026-12-11"
+   "accessedAt": "2026-12-14"
   },
   {
    "id": "inform",
    "dataset": "INFORM Risk Index",
    "status": "snapshot",
-   "accessedAt": "2026-12-11"
+   "accessedAt": "2026-12-14"
   },
   {
    "id": "indicators",
    "dataset": "Headline indicators seed (brief values, 2026-12-04)",
    "status": "snapshot",
-   "accessedAt": "2026-12-11"
+   "accessedAt": "2026-12-14"
   },
   {
    "id": "landgrid",
    "dataset": "world.geo.json polygons -> Fibonacci-sphere dots",
    "status": "live",
-   "accessedAt": "2026-12-11"
+   "accessedAt": "2026-12-14"
   }
  ],
  "files": {
   "indicators.json": {
-   "sha256": "a23c30a5577366a2aaa62d174d963e117e26c0c5f3691f7e6aafd715278a246d",
+   "sha256": "504b2e2a3665174b33fb2e2b2836c6609bd2b08c3e183dbb36c35efe0a4b84a9",
    "bytes": 13915
   },
   "countries.json": {
