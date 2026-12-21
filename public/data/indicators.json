@@ -58,8 +58,8 @@
   }
  },
  "co2LatestPpm": {
-  "value": 430.0,
-  "label": "2026-10 monthly mean, Mauna Loa (NOAA GML)",
+  "value": 431.1,
+  "label": "2026-11 monthly mean, Mauna Loa (NOAA GML)",
   "status": "final"
  },
  "co2Forecast2026Ppm": {
@@ -292,12 +292,12 @@
   {
    "year": 1978,
    "month": null,
-   "ppm": 335.41
+   "ppm": 335.42
   },
   {
    "year": 1979,
    "month": null,
-   "ppm": 336.84
+   "ppm": 336.83
   },
   {
    "year": 1980,
@@ -437,7 +437,7 @@
   {
    "year": 2007,
    "month": null,
-   "ppm": 384.02
+   "ppm": 384.03
   },
   {
    "year": 2008,
@@ -532,7 +532,7 @@
   {
    "year": 2026,
    "month": null,
-   "ppm": 428.97
+   "ppm": 429.17
   }
  ],
  "warmingStripes": {
@@ -718,5 +718,5 @@
   "status": "snapshot"
  },
  "worldEmissionsPerCapita": 4.694,
- "pipelineAccessedAt": "2026-12-14"
+ "pipelineAccessedAt": "2026-12-21"
 }
